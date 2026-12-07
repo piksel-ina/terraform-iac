@@ -17,3 +17,8 @@ output "csi_role_arn" {
   description = "IAM role ARN used by the EFS CSI controller via Pod Identity."
   value       = aws_iam_role.csi.arn
 }
+
+output "coastlines_access_point_id" {
+  description = "ID of the shared coastlines EFS access point. Null when create_coastlines_access_point is false."
+  value       = one(aws_efs_access_point.coastlines[*].id)
+}

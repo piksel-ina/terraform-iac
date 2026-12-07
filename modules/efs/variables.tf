@@ -36,6 +36,12 @@ variable "backup_enabled" {
   default     = false
 }
 
+variable "create_coastlines_access_point" {
+  description = "Create the shared coastlines access point rooted at /data/coastlines."
+  type        = bool
+  default     = false
+}
+
 variable "transition_to_ia_days" {
   description = "Days of no access before transitioning objects to Infrequent Access storage class."
   type        = string

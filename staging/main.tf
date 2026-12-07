@@ -196,7 +196,10 @@ module "efs" {
   subnet_ids             = module.networks.private_subnets
   node_security_group_id = module.eks_cluster.node_security_group_id
   backup_enabled         = false
-  default_tags           = var.default_tags
+
+  create_coastlines_access_point = true
+
+  default_tags = var.default_tags
 }
 
 module "karpenter" {

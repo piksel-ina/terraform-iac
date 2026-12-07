@@ -43,8 +43,9 @@ output "eks_cluster_metadata" {
 output "efs_metadata" {
   description = "Output of EFS filesystem and security group"
   value = {
-    filesystem_id     = module.efs.filesystem_id
-    security_group_id = module.efs.security_group_id
+    filesystem_id              = module.efs.filesystem_id
+    security_group_id          = module.efs.security_group_id
+    coastlines_access_point_id = module.efs.coastlines_access_point_id
   }
 }
 

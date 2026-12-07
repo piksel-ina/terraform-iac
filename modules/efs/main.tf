@@ -56,6 +56,30 @@ resource "aws_efs_mount_target" "data" {
   security_groups = [aws_security_group.efs.id]
 }
 
+resource "aws_efs_access_point" "coastlines" {
+  count = var.create_coastlines_access_point ? 1 : 0
+
+  file_system_id = aws_efs_file_system.data.id
+
+  posix_user {
+    uid = 1000
+    gid = 2000
+  }
+
+  root_directory {
+    path = "/data/coastlines"
+    creation_info {
+      owner_uid   = 1000
+      owner_gid   = 2000
+      permissions = "0770"
+    }
+  }
+
+  tags = merge(var.default_tags, {
+    Name = "${var.cluster_name}-efs-ap-coastlines"
+  })
+}
+
 resource "aws_efs_backup_policy" "data" {
   file_system_id = aws_efs_file_system.data.id
 
